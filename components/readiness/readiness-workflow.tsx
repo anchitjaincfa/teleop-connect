@@ -43,8 +43,9 @@ export function ReadinessWorkflow({ shiftId }: { shiftId: string }) {
     )
   }
 
-  const assessment = deriveReadiness(scenario, state, shift.id)
-  const effectiveShift = getEffectiveShift(scenario, state, shift.id)
+  const currentShiftId = shift.id
+  const assessment = deriveReadiness(scenario, state, currentShiftId)
+  const effectiveShift = getEffectiveShift(scenario, state, currentShiftId)
   const badge = STATUS_BADGE[assessment.status]
   const sitePeople = scenario.sitePeople.filter((p) => p.siteId === shift.siteId)
   const currentOwnerName = effectiveShift.effectiveHandoffOwnerId
@@ -57,7 +58,7 @@ export function ReadinessWorkflow({ shiftId }: { shiftId: string }) {
     if (!ownerSelection) return
     const result = execute({
       type: "assign_handoff_owner",
-      shiftId,
+      shiftId: currentShiftId,
       ownerId: ownerSelection as SitePersonId,
     })
     setFeedback(
