@@ -57,7 +57,7 @@ export function ReadinessWorkflow({ shiftId }: { shiftId: string }) {
     if (!ownerSelection) return
     const result = execute({
       type: "assign_handoff_owner",
-      shiftId: shift.id,
+      shiftId,
       ownerId: ownerSelection as SitePersonId,
     })
     setFeedback(
