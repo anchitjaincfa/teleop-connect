@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  --tc-canvas: #f3f5f3;
+  --tc-surface: #ffffff;
+  --tc-surface-subtle: #e9eeeb;
+  --tc-ink: #17211d;
+  --tc-ink-muted: #56625c;
+  --tc-line: #d3dbd6;
+  --tc-line-strong: #9eaaa3;
+
+  --tc-brand: #14566b;
+  --tc-brand-hover: #0f4354;
+  --tc-brand-soft: #e2eff3;
+  --tc-brand-ink: #103f4d;
+  --tc-on-brand: #ffffff;
+  --tc-focus: #1f78a0;
+
+  --tc-success: #176747;
+  --tc-success-soft: #e3f3ea;
+  --tc-success-line: #a6d5bc;
+  --tc-warning: #805400;
+  --tc-warning-soft: #fff2cf;
+  --tc-warning-line: #e6c66c;
+  --tc-danger: #9b342e;
+  --tc-danger-soft: #fbe8e6;
+  --tc-danger-line: #e2b1ac;
+  --tc-neutral: #46534c;
+  --tc-neutral-soft: #edf0ee;
+  --tc-neutral-line: #cbd3ce;
+}
+
+@theme inline {
+  --color-canvas: var(--tc-canvas);
+  --color-surface: var(--tc-surface);
+  --color-surface-subtle: var(--tc-surface-subtle);
+  --color-ink: var(--tc-ink);
+  --color-ink-muted: var(--tc-ink-muted);
+  --color-line: var(--tc-line);
+  --color-line-strong: var(--tc-line-strong);
+
+  --color-brand: var(--tc-brand);
+  --color-brand-hover: var(--tc-brand-hover);
+  --color-brand-soft: var(--tc-brand-soft);
+  --color-brand-ink: var(--tc-brand-ink);
+  --color-on-brand: var(--tc-on-brand);
+  --color-focus: var(--tc-focus);
+
+  --color-success: var(--tc-success);
+  --color-success-soft: var(--tc-success-soft);
+  --color-success-line: var(--tc-success-line);
+  --color-warning: var(--tc-warning);
+  --color-warning-soft: var(--tc-warning-soft);
+  --color-warning-line: var(--tc-warning-line);
+  --color-danger: var(--tc-danger);
+  --color-danger-soft: var(--tc-danger-soft);
+  --color-danger-line: var(--tc-danger-line);
+  --color-neutral: var(--tc-neutral);
+  --color-neutral-soft: var(--tc-neutral-soft);
+  --color-neutral-line: var(--tc-neutral-line);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono",
+    monospace;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --shadow-panel: 0 1px 2px rgb(23 33 29 / 0.05),
+    0 8px 24px rgb(23 33 29 / 0.04);
+}
+
+/*
+ * Type-role contract (round 3, frozen).
+ * These global classes are the only way agents should set heading/body/
+ * metric typography. Do not choose ad hoc text-* sizes for these roles.
+ */
+
+.tc-display {
+  font-family: var(--font-sans);
+  font-size: 2.125rem; /* 34px mobile */
+  line-height: 2.5rem; /* 40px mobile */
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 640px) {
+  .tc-display {
+    font-size: 2.5rem; /* 40px desktop */
+    line-height: 2.75rem; /* 44px desktop */
+  }
+}
+
+.tc-page-title {
+  font-family: var(--font-sans);
+  font-size: 1.875rem; /* 30px */
+  line-height: 2.25rem; /* 36px */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tc-section-title {
+  font-family: var(--font-sans);
+  font-size: 1.375rem; /* 22px */
+  line-height: 1.75rem; /* 28px */
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tc-card-title {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  line-height: 1.5rem; /* 24px */
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.tc-body {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.5rem; /* 24px */
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.tc-small {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.tc-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px */
+  line-height: 1rem; /* 16px */
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tc-metric {
+  font-family: var(--font-sans);
+  font-size: 1.75rem; /* 28px */
+  line-height: 2rem; /* 32px */
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabular numbers utility for metrics, dates, times, rates, revisions. */
+.tc-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Global focus ring. Never remove the native outline without this. */
+:focus-visible {
+  outline: 2px solid var(--tc-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  nav,
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  .shadow-panel,
+  * {
+    box-shadow: none !important;
+  }
+}
